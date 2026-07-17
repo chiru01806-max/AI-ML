@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Assignments</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/notes">Notes</a>
+            <a href="/assignments">Assignments</a>
+            <a href="/timetable">Timetable</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Upload Assignments</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Upload</button>
+        </form>
+
+        <h3>Uploaded Assignments</h3>
+        <ul>
+            {% for assignment in assignments %}
+                <li>{{ assignment }}</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

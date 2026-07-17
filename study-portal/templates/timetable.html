@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Timetable</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Timetable</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/notes">Notes</a>
+            <a href="/assignments">Assignments</a>
+            <a href="/timetable">Timetable</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Weekly Timetable</h2>
+        <table border="1" cellpadding="10" cellspacing="0">
+            <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Subject</th>
+            </tr>
+            {% for row in timetable %}
+            <tr>
+                <td>{{ row.day }}</td>
+                <td>{{ row.time }}</td>
+                <td>{{ row.subject }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+</body>
+</html>
